@@ -1,13 +1,12 @@
 # distributed-rate-limiter
 
-[![npm version](https://img.shields.io/npm/v/distributed-rate-limiter.svg)](https://www.npmjs.com/package/distributed-rate-limiter)
-[![CI](https://github.com/your-org/distributed-rate-limiter/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/distributed-rate-limiter/actions)
-[![Coverage](https://img.shields.io/codecov/c/github/your-org/distributed-rate-limiter)](https://codecov.io/gh/your-org/distributed-rate-limiter)
+[![npm version](https://img.shields.io/npm/v/sysdist-rate-limiter.svg)](https://www.npmjs.com/package/sysdist-rate-limiter)
+[![CI](https://github.com/morka17/sysdist-ratelimiter/actions/workflows/ci.yml/badge.svg)](https://github.com/morka17/sysdist-ratelimiter/actions)
+[![Coverage](https://img.shields.io/codecov/c/github/morka17/sysdist-ratelimiter)](https://codecov.io/gh/morka17/sysdist-ratelimiter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![npm downloads](https://img.shields.io/npm/dm/distributed-rate-limiter.svg)](https://www.npmjs.com/package/distributed-rate-limiter)
+[![npm downloads](https://img.shields.io/npm/dm/sysdist-ratelimiter.svg)](https://www.npmjs.com/package/sysdist-ratelimiter)
 
 A high-throughput, distributed rate limiter for **Express** and **Fastify**, backed by **Redis Cluster**. Implements a sliding-window algorithm executed atomically via Lua scripting, avoiding lock contention on the hot path. Benchmarked at **50,000+ req/sec** across multiple application instances sharing a single Redis Cluster.
-
 ---
 
 ## Table of Contents
@@ -143,7 +142,7 @@ app.listen(3000);
 ```ts
 import Fastify from 'fastify';
 import Redis from 'ioredis';
-import rateLimiterPlugin from 'distributed-rate-limiter/fastify';
+import rateLimiterPlugin from 'sysdist-rate-limiter/fastify';
 
 const app = Fastify();
 
@@ -323,7 +322,7 @@ CI tracks these numbers over time; a regression beyond a defined threshold fails
 ## Local Development
 
 ```bash
-git clone https://github.com/your-org/distributed-rate-limiter.git
+git clone https://github.com/morka17/sysdist-ratelimiter.git
 cd distributed-rate-limiter
 npm install
 docker compose -f docker/docker-compose.redis-cluster.yml up -d

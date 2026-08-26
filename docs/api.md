@@ -1,14 +1,14 @@
 # API Reference
 
 This reflects the public surface actually implemented in this snapshot (`src/index.ts`).
-Framework adapters (`distributed-rate-limiter/express`, `distributed-rate-limiter/fastify`) are
+Framework adapters (`sysdist-ratelimiter/express`, `sysdist-ratelimiter/fastify`) are
 **not yet built** — see `examples/*-basic` for the equivalent wiring pattern using the core
 `RateLimiter` directly until those adapters land.
 
 ## `RateLimiter`
 
 ```ts
-import { RateLimiter } from 'distributed-rate-limiter';
+import { RateLimiter } from 'sysdist-ratelimiter';
 
 new RateLimiter(config: ResolvedRateLimiterConfig, store: StoreInterface, deps?: RateLimiterDeps)
 ```
@@ -39,7 +39,7 @@ The single place defaults are applied and validated (via `zod`). Throws a descri
 immediately on invalid input — call this once at startup, not per request.
 
 ```ts
-import { resolveConfig } from 'distributed-rate-limiter';
+import { resolveConfig } from 'sysdist-ratelimiter';
 
 const config = resolveConfig({
   store: {},               // keyPrefix defaults to 'rl'
@@ -83,7 +83,7 @@ Two implementations ship in this snapshot:
 ### `MemoryStore`
 
 ```ts
-import { MemoryStore } from 'distributed-rate-limiter';
+import { MemoryStore } from 'sysdist-ratelimiter';
 const store = new MemoryStore();
 ```
 
@@ -93,7 +93,7 @@ about multi-instance production use.
 ### `RedisStore`
 
 ```ts
-import { RedisStore, createClusterClient } from 'distributed-rate-limiter';
+import { RedisStore, createClusterClient } from 'sysdist-ratelimiter';
 
 const client = createClusterClient({ nodes: [{ host: 'redis-1', port: 6379 }] });
 const store = new RedisStore({ client, keyPrefix: 'rl' });
@@ -139,7 +139,7 @@ if you're implementing a custom `StoreInterface`, rather than computing it by ha
 ## Errors
 
 ```ts
-import { RateLimitExceededError, RateLimiterUnavailableError } from 'distributed-rate-limiter';
+import { RateLimitExceededError, RateLimiterUnavailableError } from 'sysdist-ratelimiter';
 ```
 
 - **`RateLimitExceededError`** — not currently thrown by `RateLimiter` itself (`checkLimit()`
